@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思考记录</title>
+
+<!--
+  ┌─────────────────────────────────────────────────────────────┐
+  │  怎么加新的一篇？                                              │
+  │                                                              │
+  │  1. 往下滚到写着「文章从这里开始」的地方。                       │
+  │  2. 复制一整块 <article>...</article>。                        │
+  │  3. 粘贴到最上面（最新的在最上面）。                            │
+  │  4. 改三样东西：日期、标题、正文。正文里每一段用 <p>…</p> 包住。   │
+  │  5. 存盘，用浏览器打开这个文件就能看到。                         │
+  │                                                              │
+  │  就这样。不用装任何东西，不用跑任何命令。                        │
+  └─────────────────────────────────────────────────────────────┘
+-->
+
+<style>
+  :root {
+    --bg:      #fbfaf8;
+    --text:    #262320;
+    --muted:   #9a938a;
+    --rule:    #e8e3db;
+    --accent:  #4b7268;
+    --card:    #ffffff00;
+    --serif:   Georgia, Cambria, "Songti SC", "Noto Serif CJK SC",
+               "Source Han Serif SC", "Microsoft YaHei", "PingFang SC",
+               system-ui, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg:     #16150f;
+    --text:   #e9e4da;
+    --muted:  #8f887c;
+    --rule:   #2c2a24;
+    --accent: #8bb6a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:     #16150f;
+      --text:   #e9e4da;
+      --muted:  #8f887c;
+      --rule:   #2c2a24;
+      --accent: #8bb6a8;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    transition: background .3s ease, color .3s ease;
+  }
+
+  .wrap {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 6rem;
+  }
+
+  /* ---- 顶部 ---- */
+  .masthead { margin-bottom: 4rem; }
+  .site-title {
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    margin: 0 0 .5rem;
+  }
+  .site-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 34rem;
+  }
+  .site-desc em { font-style: italic; }
+
+  /* ---- 文章 ---- */
+  .post {
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .post:first-of-type { border-top: none; padding-top: 0; }
+
+  .post-meta {
+    font-size: .82rem;
+    letter-spacing: .08em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: .6rem;
+  }
+  .post-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 1.2rem;
+  }
+  .post-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .post-title a:hover { color: var(--accent); }
+
+  .post-body p { margin: 0 0 1.15rem; }
+  .post-body p:last-child { margin-bottom: 0; }
+  .post-body a { color: var(--accent); }
+  .post-body blockquote {
+    margin: 1.4rem 0;
+    padding: .2rem 0 .2rem 1.2rem;
+    border-left: 2px solid var(--rule);
+    color: var(--muted);
+    font-style: italic;
+  }
+  .post-body hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2rem auto;
+    width: 3rem;
+  }
+
+  /* 让被点击定位的文章高亮一下 */
+  .post:target .post-title { color: var(--accent); }
+
+  /* ---- 底部 ---- */
+  footer {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  /* ---- 主题切换按钮 ---- */
+  .theme-toggle {
+    position: fixed;
+    top: 1.1rem;
+    right: 1.1rem;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    border-radius: 999px;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color .2s, border-color .2s;
+  }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .wrap { padding: 3.5rem 1.2rem 4rem; }
+    .site-title { font-size: 1.45rem; }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="切换深色 / 浅色" aria-label="切换主题">◐</button>
+
+<div class="wrap">
+
+  <!-- ============ 顶部：改成你自己的名字和一句话 ============ -->
+  <header class="masthead">
+    <h1 class="site-title">思考记录</h1>
+    <p class="site-desc">
+      读到什么、经历什么，当下有点想法就写下来。<br>
+      AI、卫星、看的书、对人生的一点理解——不限题目，也不打磨。<br>
+      <em>写给自己看的。粗糙也没关系，粗糙本身也是记录。</em>
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ============ 文章从这里开始（最新的放最上面） ============ -->
+
+    <!-- ↓↓↓ 复制这一整块 <article>…</article> 就能加新的一篇 ↓↓↓ -->
+    <article class="post" id="2026-07-08-kaishi">
+      <div class="post-meta">2026 · 07 · 08</div>
+      <h2 class="post-title"><a href="#2026-07-08-kaishi">先开始，再说</a></h2>
+      <div class="post-body">
+        <p>一直想等到"有值得写的东西"再开始，结果就是一直没开始。今天决定反过来：先有这个能写字的地方，再让念头慢慢往里掉。</p>
+        <p>规矩很少，几乎没有——想到什么写什么，AI 也好、卫星也好、路上读的一段书、对某件事突然想通的一点，都算。不为交作业，不为给谁看。如果哪天真被别人看到了，那也只是恰好路过的旁观者，不是我写的时候心里想着的人。</p>
+        <p>唯一提醒自己的一条：别等想清楚了再写。想清楚了往往就懒得写了，而半路上那些笨拙的、没说完的念头，恰恰是过后最想找回来的。所以随手记下种子，回头再展开。</p>
+        <blockquote>这一篇本身就是个例子——它一点都不成熟，但它先存在了。</blockquote>
+      </div>
+    </article>
+    <!-- ↑↑↑ 复制上面这一整块，粘到这段注释之上，就是新的一篇 ↑↑↑ -->
+
+    <!--
+      模板（把下面这段的 <!- - 和 - -> 去掉，或者直接照着上面那块改）：
+
+      <article class="post" id="换个英文短id">
+        <div class="post-meta">2026 · 07 · 09</div>
+        <h2 class="post-title"><a href="#换个英文短id">标题</a></h2>
+        <div class="post-body">
+          <p>第一段。</p>
+          <p>第二段。</p>
+        </div>
+      </article>
+    -->
+
+  </main>
+
+  <footer>
+    思考记录 · 随手写，不定期
+  </footer>
+
+</div>
+
+<script>
+  // 记住上次选的深色 / 浅色
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved) root.setAttribute("data-theme", saved);
+
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var isDark = getComputedStyle(root).getPropertyValue("--bg").trim().indexOf("#16") === 0
+                || root.getAttribute("data-theme") === "dark";
+      var next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>

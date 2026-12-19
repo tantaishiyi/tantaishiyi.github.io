@@ -39,7 +39,7 @@ article{display:contents}figure{order:1}section{order:2;margin:14px 0 28px}
 svg{display:none}h1{margin:9px 0;font-size:13vw}nav{height:54px}nav,footer,button,small{font-size:12px}
 }
 </style>
-<nav><a id="home" href="index.html" data-zh="← 返回首页">← トップに戻る</a><span>Xueni Wu</span><a id="lang" href="?lang=zh">中文 ↗</a></nav>
+<nav><a id="home" href="index.html" data-zh="← 返回首页">← トップに戻る</a><span>Xueni Wu</span><div><a href="?lang=ja">JP</a>　<a href="?lang=en">EN</a>　<a href="?lang=zh">中</a></div></nav>
 <main>
 <article>
 <svg viewBox="0 0 150 80" fill="none" stroke="#afc2df" aria-hidden="true">
@@ -76,12 +76,17 @@ if(zh){
  document.querySelectorAll('[data-zh]').forEach(e=>e.textContent=e.dataset.zh)
  document.title='黄沙的轮廓 · Xueni Wu'
  q('#home').href='index.html?lang=zh'
- q('#lang').href='satellite.html'
- q('#lang').textContent='日本語 ↗'
+ 
+ 
  q('img').alt='近紫外合成图中突出的黄沙带'
  q('#left').alt='可见光下的中国北部'
  range.setAttribute('aria-label','可见光图像显示比例')
 }
+if(new URLSearchParams(location.search).get('lang')==='en'){
+document.documentElement.lang='en';document.title='Tracing dust · Xueni Wu';
+const copy=['← Orbit','2021.03.15　/　NORTHERN CHINA','Tracing dust','I first read the ochre band at the top left as land. But the contours did not match the coastline. What if the colour was in the air?','Look at the Yangtze estuary in the lower right. Move the divider left. The yellowish water darkens while the airborne dust stands out.','How I made the two SGLI composites','I mapped VN08, VN05 and VN03 to red, green and blue. The first composite uses a display range of 0.0–0.6, approximating visible colour.','For the second image I used near-ultraviolet VN01 (380 nm) in the blue channel and set the red channel minimum to 0.2. The contrast helps separate the dust band from the surface.','Visible','Near UV','↔ Drag to compare'];
+document.querySelectorAll('[data-zh]').forEach((e,i)=>e.textContent=copy[i]);q('img').alt='Dust in near UV composite';q('#left').alt='Northern China in visible colour';range.setAttribute('aria-label','Visible image percentage')}
+q('#home').href='index.html'+location.search+'#space'
 function show(v){
  range.value=v
  scope.style.setProperty('--x',range.value+'%')
